@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  /* Marca */
+  --brand-green: #006837;
+  --brand-yellow: #FDB813;
+  --brand-yellow-light: #FFFCE0;
+  --brand-title-gray: #333333;
+  --brand-bordo: #904340;
+  --brand-neutral-gray: #747874;
+
+  /* Texto y superficies */
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --bg-page: #FFFFFF;
+  --bg-surface: #F8F9FA;
+  --bg-card: #E7E7E8;
+  --border-color: #E5E7EB;
+  --top-bar: #1A1A1A;
+  --side-stripe: #F4F4F5;
+  --menu-panel: #FFF8E1;
+
+  /* Estados */
+  --state-success: #1E7A46;
+  --state-warning: #B76E00;
+  --state-error: #904340;
+  --state-info: #0A66A3;
+}
+
+@layer base {
+  html {
+    font-size: 125%; /* 20px when browser default is 16px */
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+  }
+}
+
+.highlight-alert {
+  background-color: #EEEEEE;
+  color: #333333;
+  font-weight: 700;
+  padding: 1px 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 2px;
+}

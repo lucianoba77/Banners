@@ -1,0 +1,6 @@
+{
+  "name": "OSPRERA - Alerta Estafas",
+  "description": "Portal oficial de prevención de estafas, verificación de contactos sospechosos, canales oficiales y teléfonos provinciales de OSPRERA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1267, initial-scale=1.0">
+  <title>Banner OSPRERA - Alerta Estafas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-red: #e52421;
+      --brand-red-dark: #c91b18;
+      --ink-dark: #1f2328;
+      --ink-muted: #4b5563;
+      --surface-white: #ffffff;
+      --border-subtle: #e5e7eb;
+    }
+
+    html, body {
+      width: 1267px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-white);
+      font-family: 'Public Sans', sans-serif;
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Banner Container — Exact 1267px width */
+    .banner-wrapper {
+      width: 1267px;
+      height: 400px;
+      display: grid;
+      grid-template-columns: 470px 797px;
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ==================== LEFT FIXED PANEL ==================== */
+    .left-panel {
+      width: 470px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-photo-area {
+      position: relative;
+      height: 274px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #1a1714;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 26px 16px 20px;
+    }
+
+    .hero-photo-area img.bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(0.72) contrast(1.06);
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 12, 10, 0.25) 0%, rgba(15, 12, 10, 0.62) 100%);
+      z-index: 1;
+    }
+
+    .hero-overlay-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .warning-triangle-svg {
+      width: 122px;
+      height: 112px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      animation: subtlePulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-title-line {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.94;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title-line.alerta {
+      font-size: 50px;
+    }
+
+    .hero-title-line.estafas {
+      font-size: 47px;
+      margin-top: 2px;
+    }
+
+    .hero-title-underline {
+      width: 100%;
+      height: 10px;
+      background-color: #ffffff;
+      margin-top: 8px;
+    }
+
+    .hero-red-footer {
+      height: 126px;
+      background-color: var(--brand-red);
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #ffffff;
+    }
+
+    .chevrons-icon {
+      width: 34px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .hero-subtitle {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+      text-wrap: pretty;
+    }
+
+    /* ==================== RIGHT ANIMATED PANEL ==================== */
+    .right-panel {
+      width: 797px;
+      height: 400px;
+      background-color: var(--surface-white);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 42px 20px 44px;
+    }
+
+    .slides-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .slide.is-leaving {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    /* Red highlight spans matching original design */
+    .highlight-red {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      border-radius: 2px;
+    }
+
+    /* ---- SLIDE 1 (Image 2 content) ---- */
+    .slide-1-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .slide-1-icon {
+      width: 58px;
+      height: 58px;
+      color: var(--brand-red);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .slide-1-text {
+      font-size: 21.5px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: var(--ink-dark);
+      max-width: 630px;
+    }
+
+    /* ---- SLIDE 2 (Image 3 content) ---- */
+    .slide-2-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .slide-2-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .slide-2-icon {
+      width: 60px;
+      height: 60px;
+      color: var(--brand-red);
+      flex-shrink: 0;
+    }
+
+    .slide-2-top-text {
+      font-size: 19px;
+      line-height: 1.4;
+      font-weight: 400;
+      color: var(--ink-dark);
+      max-width: 600px;
+    }
+
+    .slide-2-top-text strong {
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .slide-2-bottom-text {
+      font-size: 19.5px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: var(--ink-dark);
+      max-width: 685px;
+    }
+
+    /* ---- SLIDE 3 (Image 4 content) ---- */
+    .slide-3-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-3-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .slide-3-chevrons {
+      width: 26px;
+      height: 22px;
+      color: var(--brand-red);
+      flex-shrink: 0;
+    }
+
+    .slide-3-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.3;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px 28px;
+      align-items: center;
+    }
+
+    .channel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink-dark);
+      text-decoration: none;
+    }
+
+    .channel-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--brand-red);
+      flex-shrink: 0;
+    }
+
+    .channel-icon-phone {
+      width: 26px;
+      height: 26px;
+    }
+
+    .channel-phone-number {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .channel-web {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .channel-social {
+      font-size: 15.5px;
+      line-height: 1.25;
+      color: var(--ink-dark);
+    }
+
+    .channel-social strong {
+      font-weight: 700;
+    }
+
+    .provincial-btn-wrap {
+      margin-top: 6px;
+    }
+
+    .provincial-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--brand-red);
+      background-color: #ffffff;
+      color: var(--brand-red);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .provincial-btn:hover {
+      background-color: var(--brand-red);
+      color: #ffffff;
+    }
+
+    /* ==================== CONTROLS & PROGRESS BAR ==================== */
+    .banner-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      height: 6px;
+      width: 22px;
+      border-radius: 9999px;
+      border: none;
+      background-color: #e2e8f0;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      transition: width 250ms ease, background-color 250ms ease;
+    }
+
+    .dot-btn.is-active {
+      width: 52px;
+      background-color: #fee2e2;
+    }
+
+    .dot-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      background-color: var(--brand-red);
+      transform-origin: left center;
+      animation: dotProgress 6000ms linear forwards;
+    }
+
+    .banner-wrapper.is-paused .dot-btn.is-active::after {
+      animation-play-state: paused;
+    }
+
+    @keyframes dotProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-right: 6px;
+    }
+
+    .nav-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-icon-btn:hover {
+      border-color: var(--brand-red);
+      color: var(--brand-red);
+      background-color: #fff5f5;
+    }
+
+    .nav-icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+  </style>
+</head>
+<body>
+  <section class="banner-wrapper" id="alertaBanner" aria-label="Alerta Estafas OSPRERA">
+    <!-- LEFT FIXED PANEL -->
+    <div class="left-panel">
+      <div class="hero-photo-area">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB87rAgHEvuK6ScOjHP2JLd0ITi_4YUA3TxB2GUPSXr5sZ1g7Kqxdvqg_Ei2vHaRyS3RmdvoJEQRmr_ZlZPuSMTq8nkKAVfkrfktIRN4xPRBQfjlixAQgiHJHflmit0Dlj1hEcFIgsZs10V1339ddEApFH3eWAIz7zIr2uD5KXE32P-eDZsdm904_s-eX5Z5OuouFiwhTz6Ri5x9XBQmRxYpda0ozJ1-dzldTYKS0piUOiXD4ZB7QUyevUT4t2fTcAi" alt="Persona sosteniendo un teléfono celular" class="bg-photo" data-stitch-original-src="54099e9adc6ded53===../images/alerta_estafas_phone_bg.jpg">
+        <div class="hero-scrim"></div>
+        <div class="hero-overlay-content">
+          <!-- Red 3D-style Warning Triangle Icon -->
+          <svg class="warning-triangle-svg" viewBox="0 0 140 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M74.5 11.5L129 106C132 111.2 128.2 117.5 122.2 117.5H20.8C14.8 117.5 11 111.2 14 106L68.5 11.5C70.5 8 72.5 8 74.5 11.5Z" fill="#E52421" fill-opacity="0.22" stroke="#FF1E1E" stroke-width="5.5" stroke-linejoin="round"></path>
+            <path d="M68 18L118 105H24L68 18Z" stroke="#FF4A4A" stroke-width="1.5" stroke-opacity="0.55" stroke-linejoin="round"></path>
+            <!-- Exclamation mark -->
+            <rect x="65" y="42" width="12" height="42" rx="6" fill="#FF1E1E"></rect>
+            <circle cx="71" cy="96" r="6.5" fill="#FF1E1E"></circle>
+          </svg>
+
+          <div class="hero-title-group">
+            <span class="hero-title-line alerta">ALERTA</span>
+            <span class="hero-title-line estafas">ESTAFAS</span>
+            <div class="hero-title-underline"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-red-footer">
+        <svg class="chevrons-icon" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 4L13 14L3 24" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M18 4L28 14L18 24" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <p class="hero-subtitle">
+          Información oficial sobre ofrecimientos falsos de planes, coberturas y trámites.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT ANIMATED PANEL (White background, red iconography, red highlights) -->
+    <div class="right-panel">
+      <div class="slides-viewport" aria-live="polite">
+
+        <!-- SLIDE 1 (Image 2) -->
+        <article class="slide is-active" data-slide="0">
+          <div class="slide-1-layout">
+            <svg class="slide-1-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4.5"></circle>
+              <rect x="28.5" y="16" width="7" height="22" rx="3.5" fill="currentColor"></rect>
+              <circle cx="32" cy="45.5" r="4" fill="currentColor"></circle>
+            </svg>
+            <p class="slide-1-text">
+              Ante una serie de denuncias recibidas de nuestros beneficiarios,
+              <span class="highlight-red">OSPRERA informa que no mantiene ningún tipo de vínculo con empresas ni con terceros</span>
+              que ofrezcan planes, coberturas adicionales, reintegros ni ningún otro ofrecimiento
+              <span class="highlight-red">que implique brindar información personal sensible.</span>
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 (Image 3) -->
+        <article class="slide" data-slide="1">
+          <div class="slide-2-layout">
+            <div class="slide-2-top">
+              <svg class="slide-2-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 28V20C20 13.3726 25.3726 8 32 8C38.6274 8 44 13.3726 44 20V28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+                <rect x="13" y="28" width="38" height="28" rx="6" stroke="currentColor" stroke-width="4"></rect>
+                <path d="M24 42L29.5 47.5L40.5 36.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <p class="slide-2-top-text">
+                Recordamos que la <strong>Clave Fiscal</strong> y los demás <strong>datos bancarios</strong> son personales y <strong>no deben compartirse</strong> bajo ninguna circunstancia.
+              </p>
+            </div>
+            <p class="slide-2-bottom-text">
+              <span class="highlight-red">Si recibís un llamado o mensaje en el que te soliciten esta información,</span>
+              o sospechás que puede tratarse de una estafa, cortá la comunicación de inmediato y
+              <span class="highlight-red">contactate con OSPRERA para recibir el asesoramiento correspondiente.</span>
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 (Image 4) -->
+        <article class="slide" data-slide="2">
+          <div class="slide-3-layout">
+            <div class="slide-3-header">
+              <svg class="slide-3-chevrons" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 4L13 14L3 24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M18 4L28 14L18 24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <h2 class="slide-3-title">
+                Para informarte y realizar gestiones, utilizá siempre nuestros canales oficiales:
+              </h2>
+            </div>
+
+            <div class="channels-grid">
+              <!-- Left column: Phone, Web, Instagram, TikTok -->
+              <div class="channel-col">
+                <div class="channel-row">
+                  <svg class="channel-icon channel-icon-phone" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="8" y="4" width="12" height="20" rx="2.5" transform="rotate(-20 14 14)" stroke="currentColor" stroke-width="2"></rect>
+                    <path d="M5 10C4.5 12 4.8 14.2 5.8 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    <path d="M22.2 12C23.2 13.8 23.5 16 23 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="channel-phone-number">0800 777 8725</span>
+                </div>
+
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"></circle>
+                    <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="currentColor" stroke-width="1.8"></ellipse>
+                    <path d="M2.8 12H21.2M4.5 7.5H19.5M4.5 16.5H19.5" stroke="currentColor" stroke-width="1.6"></path>
+                  </svg>
+                  <span class="channel-web">www.osprera.org.ar</span>
+                </div>
+
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"></rect>
+                    <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9"></circle>
+                    <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"></circle>
+                  </svg>
+                  <span class="channel-social"><strong>Instagram</strong> @ospreraoficial</span>
+                </div>
+
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M14 4V14.5C14 16.9853 11.9853 19 9.5 19C7.01472 19 5 16.9853 5 14.5C5 12.0147 7.01472 10 9.5 10C10.02 10 10.52 10.09 10.98 10.25" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    <path d="M14 4C14.7 6.8 16.9 8.7 19.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="channel-social"><strong>TikTok</strong> @ospreraoficial</span>
+                </div>
+              </div>
+
+              <!-- Right column: Facebook, Youtube, X, Button -->
+              <div class="channel-col">
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M14.5 8H17V4H14C11.2 4 9.5 5.8 9.5 8.5V11H7V15H9.5V21H13.5V15H16.5L17 11H13.5V9C13.5 8.4 13.9 8 14.5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  </svg>
+                  <span class="channel-social"><strong>Facebook</strong> @ospreraoficial</span>
+                </div>
+
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="4" stroke="currentColor" stroke-width="1.9"></rect>
+                    <path d="M10.2 9.2L15.4 12L10.2 14.8V9.2Z" fill="currentColor"></path>
+                  </svg>
+                  <span class="channel-social"><strong>Youtube</strong> @ospreraoficial</span>
+                </div>
+
+                <div class="channel-row">
+                  <svg class="channel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M4.5 4L10.8 12.6L4.2 20H6.3L11.8 13.9L16.3 20H20L13.3 10.9L19.4 4H17.3L12.3 9.6L8.2 4H4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+                  </svg>
+                  <span class="channel-social"><strong>X</strong> @ospreraoficial</span>
+                </div>
+
+                <div class="provincial-btn-wrap">
+                  <button type="button" class="provincial-btn">
+                    TELÉFONOS PROVINCIALES
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Controls -->
+      <div class="banner-controls">
+        <div class="progress-dots" role="tablist" aria-label="Diapositivas de alerta">
+          <button type="button" class="dot-btn is-active" data-goto="0" aria-label="Información institucional"></button>
+          <button type="button" class="dot-btn" data-goto="1" aria-label="Protección de datos y Clave Fiscal"></button>
+          <button type="button" class="dot-btn" data-goto="2" aria-label="Canales oficiales OSPRERA"></button>
+        </div>
+
+        <div class="nav-actions">
+          <span class="step-counter" id="stepCounter">1 / 3</span>
+          <button type="button" class="nav-icon-btn" id="prevBtn" aria-label="Anterior">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button type="button" class="nav-icon-btn" id="pauseBtn" aria-label="Pausar animación">
+            <svg id="pauseIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"></rect>
+              <rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"></rect>
+            </svg>
+            <svg id="playIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+              <path d="M4.5 3L12.5 8L4.5 13V3Z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <button type="button" class="nav-icon-btn" id="nextBtn" aria-label="Siguiente">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('alertaBanner');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
+      const stepCounter = document.getElementById('stepCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playIcon = document.getElementById('playIcon');
+
+      const DURATION = 6000;
+      let current = 0;
+      let isPaused = false;
+      let timer = null;
+
+      function restartDotAnimation(dot) {
+        dot.classList.remove('is-active');
+        void dot.offsetWidth;
+        dot.classList.add('is-active');
+      }
+
+      function goToSlide(index) {
+        const nextIndex = (index + slides.length) % slides.length;
+        if (nextIndex === current) return;
+
+        const leavingSlide = slides[current];
+        leavingSlide.classList.remove('is-active');
+        leavingSlide.classList.add('is-leaving');
+        setTimeout(() => leavingSlide.classList.remove('is-leaving'), 560);
+
+        dots[current].classList.remove('is-active');
+
+        current = nextIndex;
+        slides[current].classList.add('is-active');
+        restartDotAnimation(dots[current]);
+        stepCounter.textContent = `${current + 1} / ${slides.length}`;
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        if (!isPaused) {
+          timer = setInterval(() => {
+            goToSlide(current + 1);
+          }, DURATION);
+        }
+      }
+
+      function stopAutoPlay() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function togglePause(forceState) {
+        isPaused = typeof forceState === 'boolean' ? forceState : !isPaused;
+        banner.classList.toggle('is-paused', isPaused);
+        pauseIcon.style.display = isPaused ? 'none' : 'block';
+        playIcon.style.display = isPaused ? 'block' : 'none';
+        pauseBtn.setAttribute('aria-label', isPaused ? 'Reanudar animación' : 'Pausar animación');
+        if (isPaused) {
+          stopAutoPlay();
+        } else {
+          startAutoPlay();
+        }
+      }
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          startAutoPlay();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        goToSlide(current - 1);
+        startAutoPlay();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        goToSlide(current + 1);
+        startAutoPlay();
+      });
+
+      pauseBtn.addEventListener('click', () => togglePause());
+
+      banner.addEventListener('mouseenter', () => {
+        if (!isPaused) {
+          banner.classList.add('is-paused');
+          stopAutoPlay();
+        }
+      });
+
+      banner.addEventListener('mouseleave', () => {
+        if (!isPaused) {
+          banner.classList.remove('is-paused');
+          startAutoPlay();
+        }
+      });
+
+      startAutoPlay();
+    })();
+  </script>
+
+
+</body></html>
